@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ghm
+GenericName=GitHub Account Manager
+Comment=One GitHub account per folder for git and gh
+Exec=ghm
+Icon=ghm
+Terminal=false
+Categories=Development;Utility;
+Keywords=github;git;gh;account;identity;
+StartupWMClass=ghm
