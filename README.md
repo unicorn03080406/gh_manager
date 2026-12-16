@@ -66,7 +66,7 @@ Installing:
 - **macOS**: unzip and move `ghm.app` to Applications. It is ad-hoc signed, not notarized: the first time, right-click → Open (or `xattr -dr com.apple.quarantine /Applications/ghm.app`). Put `ghmctl` on your PATH, e.g. `/usr/local/bin`.
 - **Linux**: untar and run `./install.sh`. It installs to `~/.local/bin` plus a menu entry and icons, with no sudo. `./install.sh --uninstall` removes it. The desktop app needs the runtime libraries `libgtk-3-0` and `libwebkit2gtk-4.1-0`, which most desktop distributions already have.
 
-**CI**: `.github/workflows/build.yml` builds all of the above (Linux x64 and arm64) on every push to main. A `v*` tag also attaches the packages to a GitHub release.
+**CI**: `.github/workflows/build.yml` runs only when a version tag is pushed (`git tag v1.2.3 && git push origin v1.2.3`). It runs the tests, builds every package above (Linux x64 and arm64) and publishes them as a GitHub release.
 
 **Icon**: the source is `build/icon.svg`. `bash scripts/gen-icons.sh` regenerates the PNG, ICO and ICNS files, the in-app logo and the Windows resource `.syso` files.
 
