@@ -13,10 +13,10 @@ OUT=dist/macos
 APP="$OUT/ghm.app"
 rm -rf "$OUT" && mkdir -p "$OUT"
 
-export MACOSX_DEPLOYMENT_TARGET=11.0
+export MACOSX_DEPLOYMENT_TARGET=13.0  # Go 1.27 needs macOS 13+
 for arch in arm64 amd64; do
   CGO_ENABLED=1 GOOS=darwin GOARCH=$arch \
-    CGO_CFLAGS="-mmacosx-version-min=11.0" CGO_LDFLAGS="-mmacosx-version-min=11.0" \
+    CGO_CFLAGS="-mmacosx-version-min=13.0" CGO_LDFLAGS="-mmacosx-version-min=13.0 -framework UniformTypeIdentifiers" \
     go build -trimpath -tags desktop,production -ldflags "-s -w" -o "$OUT/ghm-$arch" .
   CGO_ENABLED=0 GOOS=darwin GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$OUT/ghmctl-$arch" ./cmd/ghmctl
 done
